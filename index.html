@@ -24,11 +24,30 @@
         html, body {
             position: relative;
             min-height: 100%;
-            background: #060a14;
+            background: #060a14 !important;
             color: #f8fafc;
         }
 
-        /* خلفية ضبابية من صورة المحل مع تعتيم يمنع التداخل */
+        /* إظهار الخلفية الضبابية فوق طبقات التخطيط الأصلية */
+        #initial-screen,
+        #exploit-main-screen,
+        .mainContainer {
+            background-color: transparent !important;
+        }
+
+        .sharq-bg-layer {
+            position: fixed;
+            inset: -24px;
+            background-image: var(--shop-bg-img);
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            filter: blur(14px) brightness(0.32) saturate(1.2);
+            transform: scale(1.08);
+            z-index: -2;
+            pointer-events: none;
+        }
+
         body::before {
             content: "";
             position: fixed;
@@ -39,7 +58,7 @@
             background-repeat: no-repeat;
             filter: blur(14px) brightness(0.32) saturate(1.2);
             transform: scale(1.08);
-            z-index: -2;
+            z-index: -3;
             pointer-events: none;
         }
 
@@ -271,6 +290,8 @@
 </head>
 
 <body class="bg-gray-900 text-white">
+    <div class="sharq-bg-layer" aria-hidden="true"></div>
+
     <!-- شريط ثابت في أعلى كل الصفحات -->
     <div class="top-creator-bar">Created by Ayman Haidar</div>
 
@@ -332,7 +353,7 @@
                 </div>
             </button>
 
-            <h3 class="text-white/90 text-lg mt-4" id="click-to-start-text">الشرق لتجارة الوسائل الترفيهية والالكترونيات</h3>
+            <h3 class="text-white/90 text-lg mt-4" id="click-to-start-text">اضغط على الشعار للبدء بالاختراق</h3>
             <button onclick="clearInterval(autoJbInterval);"
                 class="hidden mt-2 bg-red-600 hover:bg-red-700 p-3 rounded font-semibold transition-colors"
                 id="stopAutoJb">
@@ -349,7 +370,7 @@
             </a>
 
             <div id="choosejb-initial" class="bg-gray-800/85 p-6 rounded-lg shadow-xl text-center">
-                <h3 class="text-xl font-semibold mb-4">اختر نكهة التفعيل</h3>
+                <h3 class="text-xl font-semibold mb-4">اختر نوع الاختراق</h3>
                 <div class="flex flex-col sm:flex-row justify-center gap-4 sm:gap-8 rtl:gap-4 sm:rtl:gap-8">
                     <label class="flex items-center px-4 py-2 rounded-lg bg-gray-700/70 hover:bg-gray-700 transition-colors cursor-pointer shadow border-2 border-transparent"
                         id="goldhen-label-initial">
@@ -443,7 +464,7 @@
                                     <svg xmlns="http://www.w3.org/2000/svg" width="20" height="25" fill="currentColor"
                                         class="bi bi-gear" viewBox="0 0 16 16">
                                         <path d="M8 4.754a3.246 3.246 0 1 0 0 6.492 3.246 3.246 0 0 0 0-6.492zM5.754 8a2.246 2.246 0 1 1 4.492 0 2.246 2.246 0 0 1-4.492 0z" />
-                                        <path d="M9.796 1.343c-.527-1.79-3.065-1.79-3.592 0l-.094.319a.873.873 0 0 1-1.255.52l-.292-.16c-1.64-.892-3.433.902-2.54 2.541l.159.292a.873.873 0 0 1-.52 1.255l-.319.094c-1.79.527-1.79 3.065 0 3.592l.319.094a.873.873 0 0 1 .52 1.255l-.16.292c-.892 1.64.901 3.434 2.541 2.54l.292-.159a.873.873 0 0 1 1.255.52l.094.319c.527 1.79 3.065 1.79 3.592 0l.094-.319a.873.873 0 0 1 1.255-.52l.292.16c1.64.893 3.434-.902 2.54-2.541l-.159-.292a.873.873 0 0 1 .52-1.255l.319-.094c1.79-.527 1.79-3.065 0-3.592l-.319-.094a.873.873 0 0 1-.52-1.255l.16-.292c.893-1.64-.902-3.433-2.541-2.54l-.292.159a.873.873 0 0 1-1.255-.52l-.094-.319z" />
+                                        <path d="M9.796 1.343c-.527-1.79-3.065-1.79-3.592 0l-.094.319a.873.873 0 0 1-1.255.52l-.292-.16c-1.64-.892-3.433.902-2.54 2.541l.159.292a.873.873 0 0 1-.52 1.255l-.319.094c-1.79.527-1.79 3.065 0 3.592l.319.094a.873.873 0 0 1 .52 1.255l-.16.292c-.892 1.64.901 3.434 2.541 2.54l.292-.159a.873.873 0 0 1 1.255.52l.094.319c.527 1.79 3.065 1.79 3.592 0l.094-.319a.873.873 0 0 1 1.255-.52l.292.16c1.64.893 3.434-.902 2.54-2.541l-.159-.292a.873.873 0 0 1 .52-1.255l.319-.094c1.79-.527 1.79-3.065 0-3.592l-.319-.094a.873.873 0 0 1-.52-1.255l.16-.292c.893-1.64-.902-3.433-2.541-2.54l-.292.159a.873.873 0 0 1-1.255-.52l-.094-.319zm-2.633.283c.246-.835 1.428-.835 1.674 0l.094.319a1.873 1.873 0 0 0 2.693 1.115l.291-.16c.764-.415 1.6.42 1.184 1.185l-.159.292a1.873 1.873 0 0 0 1.116 2.692l.318.094c.835.246.835 1.428 0 1.674l-.319.094a1.873 1.873 0 0 0-1.115 2.693l.16.291c.415.764-.42 1.6-1.185 1.184l-.291-.159a1.873 1.873 0 0 0-2.693 1.116l-.094.318c-.246.835-1.428.835-1.674 0l-.094-.319a1.873 1.873 0 0 0-2.692-1.115l-.292.16c-.764.415-1.6-.42-1.184-1.185l.159-.291A1.873 1.873 0 0 0 1.945 8.93l-.319-.094c-.835-.246-.835-1.428 0-1.674l.319-.094A1.873 1.873 0 0 0 3.06 4.377l-.16-.292c-.415-.764.42-1.6 1.185-1.184l.292.159a1.873 1.873 0 0 0 2.692-1.115l.094-.319z" />
                                     </svg>
                                 </button>
                                 <button onclick="aboutPopup()"
@@ -597,9 +618,21 @@
     <script src="./includes/js/payloadsHandler.js"></script>
 
     <script>
+        function applySharqLabels() {
+            var startText = document.getElementById('click-to-start-text');
+            if (startText) startText.textContent = 'اضغط على الشعار للبدء بالاختراق';
+
+            var chooseHeading = document.querySelector('#choosejb-initial h3');
+            if (chooseHeading) chooseHeading.textContent = 'اختر نوع الاختراق';
+        }
+
         document.addEventListener('DOMContentLoaded', function () {
             if (window.abortLoading) return;
             if (typeof loadSettings === 'function') loadSettings();
+
+            applySharqLabels();
+            setTimeout(applySharqLabels, 400);
+            setTimeout(applySharqLabels, 1500);
 
             // إخفاء شاشة الترحيب تلقائياً بعد 15 ثانية من دون عرض عدّاد
             setTimeout(function () {
