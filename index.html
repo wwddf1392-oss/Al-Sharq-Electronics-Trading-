@@ -6,16 +6,16 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1">
     <title>الشرق لتجارة الوسائل الترفيهية والإلكترونيات</title>
     <meta name="description"
-        content="الشرق لتجارة الوسائل الترفيهية والإلكترونيات — خدمات PS4 والبرمجة، حي ميسان، الكوفة / النجف." />
+        content="الشرق لتجارة الوسائل الترفيهية والإلكترونيات لإصدارات 4.50-5.07 و 6.00 - 14.04." />
     <meta name="author" content="الشرق لتجارة الوسائل الترفيهية والإلكترونيات">
     <meta name="keywords"
-        content="الشرق لتجارة الوسائل الترفيهية والإلكترونيات, PS4, PlayStation 4, jailbreak, GoldHEN, PS4HEN, nexHEN">
+        content="PS4, PlayStation 4, webkit exploit, jailbreak, psfree lapse, cssfontface, PSFree Enhanced, lapse, netctrl, slopkit, relapse">
 
     <!-- Facebook / Discord / WhatsApp -->
     <meta property="og:type" content="website">
     <meta property="og:title" content="الشرق لتجارة الوسائل الترفيهية والإلكترونيات">
     <meta property="og:description"
-        content="الشرق لتجارة الوسائل الترفيهية والإلكترونيات — خدمات PS4 والبرمجة، حي ميسان، الكوفة / النجف.">
+        content="الشرق لتجارة الوسائل الترفيهية والإلكترونيات لإصدارات 4.50-5.07 و 6.00 - 14.04.">
     <meta property="og:image" content="./includes/assets/icons/favicon.ico">
     <meta property="og:url" content="./">
 
@@ -23,41 +23,11 @@
     <meta name="twitter:card" content="summary">
     <meta name="twitter:title" content="الشرق لتجارة الوسائل الترفيهية والإلكترونيات">
     <meta name="twitter:description"
-        content="الشرق لتجارة الوسائل الترفيهية والإلكترونيات — خدمات PS4 والبرمجة، حي ميسان، الكوفة / النجف.">
+        content="الشرق لتجارة الوسائل الترفيهية والإلكترونيات لإصدارات 4.50-5.07 و 6.00 - 14.04.">
     <meta name="twitter:image" content="./includes/assets/icons/favicon.ico">
     <link rel="icon" href="./includes/assets/icons/favicon.ico" type="image/x-icon">
     <link rel="stylesheet" id="main-stylesheet" href="">
     <link rel="stylesheet" id="color-stylesheet" href="">
-    <style>
-        .shop-glass-banner {
-            margin: 76px auto 14px;
-            padding: 14px 20px;
-            max-width: 780px;
-            width: calc(100% - 24px);
-            text-align: center;
-            direction: rtl;
-            background: rgba(10, 15, 29, 0.78);
-            backdrop-filter: blur(12px);
-            -webkit-backdrop-filter: blur(12px);
-            border: 1px solid rgba(34, 211, 238, 0.6);
-            border-radius: 14px;
-            box-shadow: 0 0 18px rgba(34, 211, 238, 0.24), inset 0 0 12px rgba(59, 130, 246, 0.14);
-        }
-
-        .shop-glass-title {
-            font-size: 1.25rem;
-            font-weight: 700;
-            color: #ecfeff;
-            text-shadow: 0 0 10px rgba(34, 211, 238, 0.65);
-            letter-spacing: 0.2px;
-        }
-
-        .shop-glass-sub {
-            margin-top: 5px;
-            font-size: 0.9rem;
-            color: #a5f3fc;
-        }
-    </style>
     <script>
         // Prevent "Theme Flash" by applying the href before the body renders
         var savedTheme = localStorage.getItem('theme') || "index";
@@ -69,18 +39,20 @@
             document.getElementById('color-stylesheet').setAttribute('href', './includes/css/colors/' + savedColor + '.css');
         }
         var rtlLangs = ["ar", "fa"];
-        var savedLang = localStorage.getItem('language') || "ar";
-        document.dir = (rtlLangs.indexOf(savedLang) !== -1) ? "rtl" : "ltr";
+        if (rtlLangs.indexOf(localStorage.getItem('language')) !== -1)
+            document.dir = "rtl";
+        else
+            document.dir = "ltr";
 
-        // Keep local HTTP payload-loader compatibility without redirecting off this host
+        // redirect to http request
         var goToHttps = localStorage.getItem("dontHTTPS") != "1";
         var isThisPS4 = navigator.userAgent.indexOf("PlayStation 4") !== -1;
         var isLocalServer = /^(127\.|192\.168\.|10\.|172\.(1[6-9]|2[0-9]|3[0-1])\.)/.test(window.location.hostname);
         var isCurrentHTTPS = window.location.protocol === 'https:';
         if (isThisPS4 && goToHttps && !isLocalServer && isCurrentHTTPS) {
-            if (confirm("أنت تستخدم اتصالاً آمناً، هل تريد التبديل إلى المسار المحلي لتحميل الملفات؟")) {
+            if (confirm("أنت تستخدم اتصالاً آمناً يمنع تحميل الملفات عبر خوادم التحميل المحلية، هل تريد التبديل إلى المسار المحلي؟")) {
                 window.abortLoading = true;
-                window.location.replace("./");
+                window.location.href = "./";
             } else {
                 localStorage.setItem("dontHTTPS", "1");
             }
@@ -108,7 +80,7 @@
                     </button>
                     <button onclick="aboutPopup()"
                         class="about-btn p-2 rounded-lg bg-gray-800 hover:bg-gray-700 transition-colors text-white/80 hover:text-white"
-                        title="حول المحل">
+                        title="حول">
                         <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor"
                             viewBox="0 0 512 512">
                             <path
@@ -135,11 +107,6 @@
                 </button>
             </header>
 
-            <div class="shop-glass-banner" aria-label="هوية المحل">
-                <div class="shop-glass-title">الشرق لتجارة الوسائل الترفيهية والإلكترونيات</div>
-                <div class="shop-glass-sub">خدمات PS4 والبرمجة — حي ميسان، الكوفة / النجف</div>
-            </div>
-
             <!-- PS Button -->
             <button id="pslogo">
                 <div id="ps-logo-container"
@@ -154,7 +121,7 @@
                     </svg>
                 </div>
             </button>
-            <h3 class="text-white/70 text-lg mt-4" id="click-to-start-text">اضغط للبدء</h3>
+            <h3 class="text-white/70 text-lg mt-4" id="click-to-start-text">الشرق لتجارة الوسائل الترفيهية والإلكترونيات</h3>
             <button onclick="clearInterval(autoJbInterval);"
                 class="hidden mt-2 bg-red-600 hover:bg-red-700 p-3 rounded font-semibold transition-colors"
                 id="stopAutoJb">
@@ -168,7 +135,7 @@
             <a class="hidden secondHostBtn bg-blue-600 hover:bg-blue-700 p-3 rounded font-semibold disabled:opacity-50 transition-colors text-white text-center"
                 href="./" style="text-decoration: none;">
                 <button
-                    class="bg-blue-600 hover:bg-blue-700 p-3 rounded font-semibold disabled:opacity-50 transition-colors text-white text-center">تحميل الملفات عبر المضيف المحلي</button>
+                    class="bg-blue-600 hover:bg-blue-700 p-3 rounded font-semibold disabled:opacity-50 transition-colors text-white text-center">تحميل الملفات عبر خادم التحميل - رابط محلي</button>
             </a>
 
             <!-- Jailbreak flavor options -->
@@ -284,7 +251,7 @@
                                 </button>
                                 <button onclick="aboutPopup()"
                                     class="about-btn p-2 rounded-lg bg-gray-800 hover:bg-gray-700 transition-colors text-white/80 hover:text-white"
-                                    title="حول المحل">
+                                    title="حول">
                                     <svg xmlns="http://www.w3.org/2000/svg" width="20" height="25" fill="currentColor"
                                         viewBox="0 0 512 512">
                                         <path
@@ -320,6 +287,7 @@
                                 <option value="4.71">4.71</option>
                                 <option value="4.72">4.72</option>
                                 <option value="4.73">4.73</option>
+                                <option value="4.71">4.71</option>
                                 <option value="4.74">4.74</option>
                                 <option value="5.00">5.00</option>
                                 <option value="5.01">5.01</option>
@@ -453,7 +421,7 @@
                         class="secondHostBtn w-full bg-blue-600 hover:bg-blue-700 p-3 rounded font-semibold disabled:opacity-50 transition-colors text-white text-center"
                         href="./" style="text-decoration: none;">
                         <button
-                            class="w-full bg-blue-600 hover:bg-blue-700 p-3 rounded font-semibold disabled:opacity-50 transition-colors text-white text-center">تحميل الملفات عبر المضيف المحلي</button>
+                            class="w-full bg-blue-600 hover:bg-blue-700 p-3 rounded font-semibold disabled:opacity-50 transition-colors text-white text-center">تحميل الملفات عبر خادم التحميل - رابط محلي</button>
                     </a>
                 </div>
             </div>
@@ -465,13 +433,13 @@
         id="about-popup-overlay">
         <div id="about-popup" class="bg-gray-800 p-6 rounded-lg shadow-xl w-full max-w-md">
             <h2 class="text-2xl font-bold">الشرق لتجارة الوسائل الترفيهية والإلكترونيات</h2>
-            <div class="space-y-2 text-white/80 mt-2">
-                <p>خدمات PS4 والبرمجة والصيانة</p>
-                <p>العنوان: حي ميسان، الكوفة / النجف</p>
-                <p>الإصدارات المدعومة: 4.50-5.07 و 6.00 - 14.04</p>
+            <div class="space-y-2 text-white/80">
+                <p>الإصدار: 2.0</p>
+                <p>الشرق لتجارة الوسائل الترفيهية والإلكترونيات — حي ميسان، الكوفة / النجف</p>
+                <p>مستضاف على GitHub Pages</p>
             </div>
             <div id="PS4FWOK" class="mt-4">
-                <h3 class="text-l font-bold mb-4">إصدارات النظام المدعومة</h3>
+                <h3 class="text-l font-bold mb-4">إصدارات PS4 المدعومة</h3>
                 <div id="listfw" class="grid-cols-4 text-sm text-white/70 mb-4">
                     <p id="fw450-507">4.50-5.07</p>
                     <p id="fw67">6.7x</p>
@@ -487,8 +455,36 @@
                 </div>
             </div>
             <small id="payloaderFirmwareSemiSupported">
-                <i class="text-white/70">* يدعم إرسال الملفات عبر خادم التحميل المحلي.</i>
+                <i class="text-white/70">* يدعم تحميل الملفات عبر خادم التحميل المحلي.</i>
             </small>
+            <h3 class="text-l font-bold mt-4 mb-2" id="creditsHeader">الحقوق</h3>
+            <div class="flex flex-wrap justify-around text-sm text-white/70 mb-2">
+                <p>abc</p>
+                <p>sleirsgoevy</p>
+                <p>TheFlow</p>
+                <p>Flatz</p>
+                <p>Al Azif</p>
+            </div>
+            <div class="flex flex-wrap justify-around text-sm text-white/70 mt-2">
+                <p>Nathan Fargo</p>
+                <p>ufm42</p>
+                <p>Egycnq</p>
+                <p>Fire30</p>
+            </div>
+            <div class="flex flex-wrap justify-around text-sm text-white/70 mt-2">
+                <p>Jordy</p>
+                <p>Sonic-Iso</p>
+                <p>Feyzee61</p>
+                <p>Raw Game</p>
+                <p>m0zz</p>
+            </div>
+            <div class="flex flex-wrap justify-around text-sm text-white/70 mt-2">
+                <p>الشرق لتجارة الوسائل الترفيهية والإلكترونيات</p>
+                <p>Dr.Yenyen</p>
+                <p>Teligin174</p>
+                <p>مطورو الأدوات</p>
+            </div>
+
             <button onclick="aboutPopup()"
                 class="mt-6 w-full bg-blue-600 hover:bg-blue-700 p-3 rounded font-semibold transition-colors"
                 id="close-about">إغلاق</button>
@@ -501,6 +497,7 @@
         <div id="settings-popup"
             class="bg-gray-800 p-6 rounded-lg shadow-xl w-full max-w-lg max-h-[90vh] overflow-y-auto">
             <h2 class="text-2xl font-bold mb-4">إعدادات النظام</h2>
+            <!-- Choose GoldHEN version -->
             <div id="chooseGoldHEN" class="mb-4">
                 <h3 class="text-lg font-semibold mb-2" id="ghVer">إصدارات GoldHEN</h3>
                 <div class="radio-group space-y-2">
@@ -516,19 +513,23 @@
                             <p>GoldHEN v2.4b18.14</p>
                         </label>
                         <label class="flex items-center text-white/80">
-                            <input type="radio" name="goldhen" value="GHv2.4b18.13" onchange="setGoldHENVer(this.value);">
+                            <input type="radio" name="goldhen" value="GHv2.4b18.13"
+                                onchange="setGoldHENVer(this.value);">
                             <p>GoldHEN v2.4b18.13</p>
                         </label>
                         <label class="flex items-center text-white/80">
-                            <input type="radio" name="goldhen" value="GHv2.4b18.12" onchange="setGoldHENVer(this.value);">
+                            <input type="radio" name="goldhen" value="GHv2.4b18.12"
+                                onchange="setGoldHENVer(this.value);">
                             <p>GoldHEN v2.4b18.12</p>
                         </label>
                         <label class="flex items-center text-white/80">
-                            <input type="radio" name="goldhen" value="GHv2.4b18.10" onchange="setGoldHENVer(this.value);">
+                            <input type="radio" name="goldhen" value="GHv2.4b18.10"
+                                onchange="setGoldHENVer(this.value);">
                             <p>GoldHEN v2.4b18.10</p>
                         </label>
                         <label class="flex items-center text-white/80">
-                            <input type="radio" name="goldhen" value="GHv2.4b18.9" onchange="setGoldHENVer(this.value);">
+                            <input type="radio" name="goldhen" value="GHv2.4b18.9"
+                                onchange="setGoldHENVer(this.value);">
                             <p>GoldHEN v2.4b18.9</p>
                         </label>
                     </details>
@@ -608,6 +609,7 @@
                         <input type="checkbox" id="autoJb" onclick="setAutoJb(this.checked)">
                         <p id="autoJbText">تفعيل تلقائي</p>
                     </label>
+                    
                     <div id="autoJbTimer">
                         <button class="bg-blue-600 hover:bg-blue-700 p-2 rounded font-semibold transition-colors"
                             onclick="changeAutoJbTimer('+')" aria-label="زيادة التأخير">+</button>
@@ -626,7 +628,7 @@
                 </label>
                 <label id="bareboneJBOption" class="flex items-center text-white/80">
                     <input type="checkbox" id="bareboneJBInput" onclick="setBareboneJB(this.checked)">
-                    <p id="bareboneJB">وضع التفعيل السريع</p>
+                    <p id="bareboneJB">وضع التفعيل الأساسي</p>
                 </label>
             </div>
             <button onclick="ipGuess()"
@@ -649,20 +651,75 @@
         id="theme-popup-overlay">
         <div id="theme-popup" class="bg-gray-800 p-6 rounded-lg shadow-xl w-full max-w-lg max-h-[90vh] overflow-y-auto">
             <h2 class="text-2xl font-bold mb-4">إعدادات التخصيص</h2>
+            <!-- Language chooser -->
             <div id="chooselang" class="mb-6">
                 <h3 class="text-lg font-semibold mb-2">اللغة</h3>
                 <div class="radio-group space-y-2 flex flex-wrap">
+                    <!-- Language options -->
                     <label class="flex items-center text-white/80">
-                        <input type="radio" name="language" value="ar" class="ml-2" onchange="saveLanguage(this.value);">
-                        <p>العربية</p>
-                    </label>
-                    <label class="flex items-center text-white/80">
-                        <input type="radio" name="language" value="en" class="ml-2" onchange="saveLanguage(this.value);">
+                        <input type="radio" name="language" value="en" class="ml-2"
+                            onchange="saveLanguage(this.value);">
                         <p>English</p>
                     </label>
                     <label class="flex items-center text-white/80">
-                        <input type="radio" name="language" value="fa" class="ml-2" onchange="saveLanguage(this.value);">
+                        <input type="radio" name="language" value="fa" class="ml-2"
+                            onchange="saveLanguage(this.value);">
                         <p>فارسی</p>
+                    </label>
+                    <label class="flex items-center text-white/80">
+                        <input type="radio" name="language" value="ar" class="ml-2"
+                            onchange="saveLanguage(this.value); ">
+                        <p>العربية</p>
+                    </label>
+                    <label class="flex items-center text-white/80">
+                        <input type="radio" name="language" value="ru" class="ml-2"
+                            onchange="saveLanguage(this.value); ">
+                        <p>Русский</p>
+                    </label>
+                    <label class="flex items-center text-white/80">
+                        <input type="radio" name="language" value="es" class="ml-2"
+                            onchange="saveLanguage(this.value);">
+                        <p>Espa&ntilde;ol</p>
+                    </label>
+                    <label class="flex items-center text-white/80">
+                        <input type="radio" name="language" value="tr" class="ml-2"
+                            onchange="saveLanguage(this.value);">
+                        <p>T&uuml;rk&ccedil;e</p>
+                    </label>
+                    <label class="flex items-center text-white/80">
+                        <input type="radio" name="language" value="de" class="ml-2"
+                            onchange="saveLanguage(this.value);">
+                        <p>Deutsch</p>
+                    </label>
+                    <label class="flex items-center text-white/80">
+                        <input type="radio" name="language" value="zh-cn" class="ml-2"
+                            onchange="saveLanguage(this.value);">
+                        <p>简体中文</p>
+                    </label>
+                    <label class="flex items-center text-white/80">
+                        <input type="radio" name="language" value="pt-br" class="ml-2"
+                            onchange="saveLanguage(this.value);">
+                        <p>Português (Brasil)</p>
+                    </label>
+                    <label class="flex items-center text-white/80">
+                        <input type="radio" name="language" value="az" class="ml-2"
+                            onchange="saveLanguage(this.value);">
+                        <p>Azərbaycan</p>
+                    </label>
+                    <label class="flex items-center text-white/80">
+                        <input type="radio" name="language" value="vi-vn" class="ml-2"
+                            onchange="saveLanguage(this.value);">
+                        <p>Tiếng Việt</p>
+                    </label>
+                    <label class="flex items-center text-white/80">
+                        <input type="radio" name="language" value="idn" class="ml-2"
+                            onchange="saveLanguage(this.value);">
+                        <p>Bahasa Indonesia</p>
+                    </label>
+                    <label class="flex items-center text-white/80">
+                        <input type="radio" name="language" value="ja" class="ml-2"
+                            onchange="saveLanguage(this.value);">
+                        <p>日本語</p>
                     </label>
                 </div>
             </div>
@@ -678,6 +735,7 @@
                         <p id="compactTheme">مدمج</p>
                     </label>
                 </div>
+                <!-- Color  -->
                 <h3 class="text-lg font-semibold mb-2" id="themeWord">الثيم</h3>
                 <div class="radio-group space-y-2 flex flex-wrap" id="colors">
                     <label class="flex items-center text-white/80">
@@ -700,4 +758,130 @@
         </div>
     </div>
 
-    <div class="fixed inset-0 bg-black/50 z-50 
+    <div class="fixed inset-0 bg-black/50 z-50 flex backdrop-blur-sm items-center justify-center p-4 hidden"
+        id="choose-fanThreshold-overlay">
+        <div id="choose-fanThreshold" class="bg-gray-800 p-6 rounded-lg shadow-xl w-full max-w-md">
+            <h2 class="text-2xl font-bold mb-4">حد المروحة</h2>
+            <div class="space-y-2 text-white/80">
+                <p>تحديد درجة الحرارة التي تبدأ عندها المروحة بالسرعة القصوى.</p>
+            </div>
+            <div class="mt-6">
+                <h3 class="text-l font-bold mb-4">اختر درجة الحرارة</h3>
+                <div class="flex justify-around gap-2 text-sm text-white/70 w-full">
+                    <button class="mt-6 hover:bg-blue-700 p-3 rounded font-semibold transition-colors" id="60"
+                        onclick="loadFanThreshold(this.id);">60°C</button>
+                    <button class="mt-6 hover:bg-blue-700 p-3 rounded font-semibold transition-colors" id="70"
+                        onclick="loadFanThreshold(this.id);">70°C</button>
+                    <button class="mt-6 hover:bg-blue-700 p-3 rounded font-semibold transition-colors" id="80"
+                        onclick="loadFanThreshold(this.id);">80°C</button>
+                    <button class="mt-6 hover:bg-blue-700 p-3 rounded font-semibold transition-colors" id="85"
+                        onclick="loadFanThreshold(this.id);">85°C</button>
+                </div>
+            </div>
+
+            <div id="defaultTempDiv" class="flex justify-center gap-2 flex-col">
+                <small class="text-center">&#8593;</small>
+                <small class="text-center" id="defaultTemp">افتراضي</small>
+            </div>
+            <button onclick="chooseFanThreshold()"
+                class="mt-4 w-full bg-blue-600 hover:bg-blue-700 p-3 rounded font-semibold transition-colors"
+                id="close-fanChoose">
+                إغلاق</button>
+        </div>
+    </div>
+
+    <script>
+        // Global Error Tracker
+        function reportGlobalError(title, details) {
+            var errorConsole = document.getElementById('console');
+            if (!errorConsole) return;
+
+            if (errorConsole.textContent.trim() === '--') {
+                errorConsole.textContent = '';
+            }
+
+            var entry = document.createElement('span');
+            entry.style.color = '#f87171';
+            entry.style.whiteSpace = 'pre-wrap';
+            entry.textContent = title + '\n' + details + '\n\n';
+            errorConsole.appendChild(entry);
+
+            var consolePanel = document.getElementById('DebugConsole');
+            if (consolePanel) consolePanel.scrollTop = consolePanel.scrollHeight;
+        }
+
+        window.onerror = function (msg, url, lineno, colno, error) {
+            var stack = error && error.stack ? error.stack : 'لا يوجد تتبع للخطأ';
+            var details = 'الرابط: ' + url + '\nالسطر: ' + lineno + '، العمود: ' + colno + '\n\n' + stack;
+            console.error('[onerror]', msg, url, lineno, colno, stack);
+            reportGlobalError('خطأ: ' + msg, details);
+            return true;
+        };
+
+        // Catch unhandled promise rejections
+        window.addEventListener('unhandledrejection', function (event) {
+            var reason = event.reason;
+            var msg = reason instanceof Error
+                ? reason.message + '\n\nالتفاصيل:\n' + reason.stack
+                : String(reason);
+            console.error('[unhandledrejection]', reason);
+            reportGlobalError('رفض غير معالج:', msg);
+        });
+
+        var ua = navigator.userAgent;
+        var isPS4 = ua.indexOf("PlayStation 4") !== -1;
+        var is67x = ((ua.indexOf(" 6.70") !== -1) || (ua.indexOf(" 6.71") !== -1) || (ua.indexOf(" 6.72") !== -1));
+        window.entrypoint672_result = 0;
+        window.exploitsetup672_result = 0;
+
+        var jailbreakNow = sessionStorage.getItem("jailbreakNow") != null;
+        // Load 6.7x entrypoint if needed conditionally
+        // This MUST run before DOMContentLoaded for the exploit timing to work.
+        if (isPS4 && is67x && jailbreakNow) {
+            try {
+                var xhr = new XMLHttpRequest();
+                xhr.open('GET', './src/badhoist/672entrypoint.js', false);
+                xhr.send('');
+                if (xhr.status === 200) {
+                    eval.call(top.window, xhr.responseText);
+                }
+            } catch (e) {
+                // Non-breaking. the entrypoint check in badHoistJailbreak() will handle failure
+                console.error("Early entrypoint hook failed: " + e.message);
+            }
+        }
+    </script>
+    <script src="./includes/js/storage.js"></script>
+    <script src="./includes/js/testMode.js"></script>
+    <script src="./includes/js/firmware.js"></script>
+    <script src="./includes/js/utilities.js"></script>
+    <script src="./includes/js/HENs.js"></script>
+    <script src="./includes/js/checkFw.js"></script>
+    <!-- Choose jailbreak.js or jailbreak-legacy.js for older browsers, generated with Babel -->
+    <script id="main-logic-loader">
+        (function () {
+            var isModern = 'noModule' in document.createElement('script');
+            var scriptPath = isModern ? './includes/js/jailbreak.js' : './includes/js/jailbreak-legacy.js';
+            document.write('<script src="' + scriptPath + '"><\/script>');
+        })();
+    </script>
+    <script src="./includes/js/initial.js"></script>
+    <script src="./includes/js/cache.js"></script>
+    <script src="./includes/js/deliverPayload.js"></script>
+    <script src="./includes/js/payloadsList.js"></script>
+    <script src="./includes/js/design.js"></script>
+    <script src="./includes/js/language.js"></script>
+    <script src="./includes/js/autoJbRetry.js"></script>
+    <script src="./includes/js/events.js"></script>
+    <script src="./includes/js/payloadsHandler.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            if (window.abortLoading) return;
+            if (typeof loadSettings === 'function') {
+                loadSettings();
+            }
+        });
+    </script>
+</body>
+
+</html>
