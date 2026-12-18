@@ -36,7 +36,8 @@
             width: calc(100% - 24px);
             text-align: center;
             direction: rtl;
-            background: rgba(10, 15, 29, 0.78)التفعيل          backdrop-filter: blur(12px);
+            background: rgba(10, 15, 29, 0.78);
+            backdrop-filter: blur(12px);
             -webkit-backdrop-filter: blur(12px);
             border: 1px solid rgba(34, 211, 238, 0.6);
             border-radius: 14px;
@@ -172,7 +173,7 @@
 
             <!-- Jailbreak flavor options -->
             <div id="choosejb-initial" class="bg-gray-800 p-6 rounded-lg shadow-xl text-center">
-                <h3 class="text-xl font-semibold mb-4">اختر نوع الاختراق</h3>
+                <h3 class="text-xl font-semibold mb-4">اختر نكهة التفعيل</h3>
                 <div class="flex flex-col sm:flex-row justify-center gap-4 sm:gap-8 rtl:gap-4 sm:rtl:gap-8">
                     <label
                         class="flex items-center px-4 py-2 rounded-lg bg-gray-700/60 hover:bg-gray-700 transition-colors cursor-pointer shadow border-2 border-transparent focus-within:border-blue-500 w-full sm:w-auto mb-2 sm:mb-0"
@@ -699,168 +700,4 @@
         </div>
     </div>
 
-    <div class="fixed inset-0 bg-black/50 z-50 flex backdrop-blur-sm items-center justify-center p-4 hidden"
-        id="choose-fanThreshold-overlay">
-        <div id="choose-fanThreshold" class="bg-gray-800 p-6 rounded-lg shadow-xl w-full max-w-md">
-            <h2 class="text-2xl font-bold mb-4">حد المروحة</h2>
-            <div class="space-y-2 text-white/80">
-                <p>تحديد درجة الحرارة التي تبدأ عندها المروحة بالسرعة القصوى.</p>
-            </div>
-            <div class="mt-6">
-                <h3 class="text-l font-bold mb-4">اختر درجة الحرارة</h3>
-                <div class="flex justify-around gap-2 text-sm text-white/70 w-full">
-                    <button class="mt-6 hover:bg-blue-700 p-3 rounded font-semibold transition-colors" id="60"
-                        onclick="loadFanThreshold(this.id);">60°C</button>
-                    <button class="mt-6 hover:bg-blue-700 p-3 rounded font-semibold transition-colors" id="70"
-                        onclick="loadFanThreshold(this.id);">70°C</button>
-                    <button class="mt-6 hover:bg-blue-700 p-3 rounded font-semibold transition-colors" id="80"
-                        onclick="loadFanThreshold(this.id);">80°C</button>
-                    <button class="mt-6 hover:bg-blue-700 p-3 rounded font-semibold transition-colors" id="85"
-                        onclick="loadFanThreshold(this.id);">85°C</button>
-                </div>
-            </div>
-
-            <div id="defaultTempDiv" class="flex justify-center gap-2 flex-col">
-                <small class="text-center">&#8593;</small>
-                <small class="text-center" id="defaultTemp">افتراضي</small>
-            </div>
-            <button onclick="chooseFanThreshold()"
-                class="mt-4 w-full bg-blue-600 hover:bg-blue-700 p-3 rounded font-semibold transition-colors"
-                id="close-fanChoose">
-                إغلاق</button>
-        </div>
-    </div>
-
-    <script>
-        function reportGlobalError(title, details) {
-            var errorConsole = document.getElementById('console');
-            if (!errorConsole) return;
-
-            if (errorConsole.textContent.trim() === '--') {
-                errorConsole.textContent = '';
-            }
-
-            var entry = document.createElement('span');
-            entry.style.color = '#f87171';
-            entry.style.whiteSpace = 'pre-wrap';
-            entry.textContent = title + '\n' + details + '\n\n';
-            errorConsole.appendChild(entry);
-
-            var consolePanel = document.getElementById('DebugConsole');
-            if (consolePanel) consolePanel.scrollTop = consolePanel.scrollHeight;
-        }
-
-        window.onerror = function (msg, url, lineno, colno, error) {
-            var stack = error && error.stack ? error.stack : 'لا يوجد تتبع للخطأ';
-            var details = 'الملف: ' + url + '\nالسطر: ' + lineno + '، العمود: ' + colno + '\n\n' + stack;
-            console.error('[onerror]', msg, url, lineno, colno, stack);
-            reportGlobalError('خطأ: ' + msg, details);
-            return true;
-        };
-
-        window.addEventListener('unhandledrejection', function (event) {
-            var reason = event.reason;
-            var msg = reason instanceof Error
-                ? reason.message + '\n\nالتفاصيل:\n' + reason.stack
-                : String(reason);
-            console.error('[unhandledrejection]', reason);
-            reportGlobalError('رفض غير معالج:', msg);
-        });
-
-        var ua = navigator.userAgent;
-        var isPS4 = ua.indexOf("PlayStation 4") !== -1;
-        var is67x = ((ua.indexOf(" 6.70") !== -1) || (ua.indexOf(" 6.71") !== -1) || (ua.indexOf(" 6.72") !== -1));
-        window.entrypoint672_result = 0;
-        window.exploitsetup672_result = 0;
-
-        var jailbreakNow = sessionStorage.getItem("jailbreakNow") != null;
-        if (isPS4 && is67x && jailbreakNow) {
-            try {
-                var xhr = new XMLHttpRequest();
-                xhr.open('GET', './src/badhoist/672entrypoint.js', false);
-                xhr.send('');
-                if (xhr.status === 200) {
-                    eval.call(top.window, xhr.responseText);
-                }
-            } catch (e) {
-                console.error("Early entrypoint hook failed: " + e.message);
-            }
-        }
-    </script>
-    <script src="./includes/js/storage.js"></script>
-    <script src="./includes/js/testMode.js"></script>
-    <script src="./includes/js/firmware.js"></script>
-    <script src="./includes/js/utilities.js"></script>
-    <script src="./includes/js/HENs.js"></script>
-    <script src="./includes/js/checkFw.js"></script>
-    <script id="main-logic-loader">
-        (function () {
-            var isModern = 'noModule' in document.createElement('script');
-            var scriptPath = isModern ? './includes/js/jailbreak.js' : './includes/js/jailbreak-legacy.js';
-            document.write('<script src="' + scriptPath + '"><\/script>');
-        })();
-    </script>
-    <script src="./includes/js/initial.js"></script>
-    <script src="./includes/js/cache.js"></script>
-    <script src="./includes/js/deliverPayload.js"></script>
-    <script src="./includes/js/payloadsList.js"></script>
-    <script src="./includes/js/design.js"></script>
-    <script src="./includes/js/language.js"></script>
-    <script src="./includes/js/autoJbRetry.js"></script>
-    <script src="./includes/js/events.js"></script>
-    <script src="./includes/js/payloadsHandler.js"></script>
-    <script>
-        function enforceShopArabicBranding() {
-            var shopName = 'الشرق لتجارة الوسائل الترفيهية والإلكترونيات';
-            document.title = shopName;
-
-            var exactMap = {
-                'Update Cache': 'تحديث الكاش',
-                'Click to start': 'اضغط للبدء',
-                'Choose your HEN flavor': 'اختر نكهة التفعيل',
-                'Exploit status': 'حالة التفعيل',
-                'Success rate': 'نسبة النجاح',
-                'Payloads': 'الأدوات',
-                'Tools': 'أدوات',
-                'Homebrew': 'تطبيقات',
-                'Linux': 'لينكس',
-                'Advanced': 'متقدم',
-                'Custom': 'مخصص',
-                'WebKitty settings': 'إعدادات النظام',
-                'About WebKitty': shopName,
-                'Hosted on GitHub': shopName,
-                'Hosted on GitHub Pages': shopName,
-                'Stop Auto Jailbreak': 'إيقاف التفعيل التلقائي',
-                'Pause Auto-Jailbreak Retries': 'إيقاف محاولات التفعيل التلقائي مؤقتاً'
-            };
-
-            document.querySelectorAll('h1, h2, h3, p, button, span, label, small, title').forEach(function (el) {
-                if (el.children.length === 0) {
-                    var txt = el.textContent.trim();
-                    if (exactMap[txt]) {
-                        el.textContent = exactMap[txt];
-                    } else if (/webkitty|arabpixel/i.test(txt)) {
-                        el.textContent = shopName;
-                    }
-                }
-            });
-
-            var fwMsg = document.getElementById('PS4FW');
-            if (fwMsg && /not on a PS4/i.test(fwMsg.textContent)) {
-                fwMsg.textContent = 'يرجى فتح الصفحة من متصفح جهاز PS4';
-            }
-        }
-
-        document.addEventListener('DOMContentLoaded', function () {
-            if (window.abortLoading) return;
-            if (typeof loadSettings === 'function') {
-                loadSettings();
-            }
-            enforceShopArabicBranding();
-            setTimeout(enforceShopArabicBranding, 300);
-            setTimeout(enforceShopArabicBranding, 1000);
-        });
-    </script>
-</body>
-
-</html>
+    <div class="fixed inset-0 bg-black/50 z-50 
