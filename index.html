@@ -4,48 +4,48 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1">
-    <title>الشرق لتجارة الوسائل الترفيهية | WebKitty</title>
+    <title>الشرق لتجارة الوسائل الترفيهية والإلكترونيات</title>
     <meta name="description"
-        content="الشرق لتجارة الوسائل الترفيهية — مضيف PS4 مبني على WebKitty لإصدارات 4.50-5.07 و 6.00 - 14.04." />
-    <meta name="author" content="الشرق لتجارة الوسائل الترفيهية (ArabPixel Base)">
+        content="الشرق لتجارة الوسائل الترفيهية والإلكترونيات — خدمات PS4 والبرمجة، حي ميسان، الكوفة / النجف." />
+    <meta name="author" content="الشرق لتجارة الوسائل الترفيهية والإلكترونيات">
     <meta name="keywords"
-        content="PS4, PlayStation 4, webkit exploit, jailbreak, psfree lapse, cssfontface, WebKitty, PSFree Enhanced, lapse, netctrl, slopkit, relapse">
+        content="الشرق لتجارة الوسائل الترفيهية والإلكترونيات, PS4, PlayStation 4, jailbreak, GoldHEN, PS4HEN, nexHEN">
 
     <!-- Facebook / Discord / WhatsApp -->
     <meta property="og:type" content="website">
-    <meta property="og:title" content="الشرق لتجارة الوسائل الترفيهية | WebKitty">
+    <meta property="og:title" content="الشرق لتجارة الوسائل الترفيهية والإلكترونيات">
     <meta property="og:description"
-        content="الشرق لتجارة الوسائل الترفيهية — مضيف PS4 لإصدارات 4.50-5.07 و 6.00 - 14.04.">
-    <meta property="og:image" content="./includes/assets/icons/webkitty.svg">
-    <meta property="og:url" content="https://wwddf1392-oss.github.io/Al-Sharq-Electronics-Trading-/">
+        content="الشرق لتجارة الوسائل الترفيهية والإلكترونيات — خدمات PS4 والبرمجة، حي ميسان، الكوفة / النجف.">
+    <meta property="og:image" content="./includes/assets/icons/favicon.ico">
+    <meta property="og:url" content="./">
 
     <!-- Twitter / X -->
     <meta name="twitter:card" content="summary">
-    <meta name="twitter:title" content="الشرق لتجارة الوسائل الترفيهية | WebKitty">
+    <meta name="twitter:title" content="الشرق لتجارة الوسائل الترفيهية والإلكترونيات">
     <meta name="twitter:description"
-        content="الشرق لتجارة الوسائل الترفيهية — مضيف PS4 لإصدارات 4.50-5.07 و 6.00 - 14.04.">
-    <meta name="twitter:image" content="./includes/assets/icons/webkitty.svg">
+        content="الشرق لتجارة الوسائل الترفيهية والإلكترونيات — خدمات PS4 والبرمجة، حي ميسان، الكوفة / النجف.">
+    <meta name="twitter:image" content="./includes/assets/icons/favicon.ico">
     <link rel="icon" href="./includes/assets/icons/favicon.ico" type="image/x-icon">
     <link rel="stylesheet" id="main-stylesheet" href="">
     <link rel="stylesheet" id="color-stylesheet" href="">
     <style>
         .shop-glass-banner {
             margin: 76px auto 14px;
-            padding: 12px 18px;
-            max-width: 760px;
+            padding: 14px 20px;
+            max-width: 780px;
             width: calc(100% - 24px);
             text-align: center;
             direction: rtl;
-            background: rgba(10, 15, 29, 0.72);
+            background: rgba(10, 15, 29, 0.78);
             backdrop-filter: blur(12px);
             -webkit-backdrop-filter: blur(12px);
-            border: 1px solid rgba(34, 211, 238, 0.55);
+            border: 1px solid rgba(34, 211, 238, 0.6);
             border-radius: 14px;
-            box-shadow: 0 0 18px rgba(34, 211, 238, 0.22), inset 0 0 12px rgba(59, 130, 246, 0.14);
+            box-shadow: 0 0 18px rgba(34, 211, 238, 0.24), inset 0 0 12px rgba(59, 130, 246, 0.14);
         }
 
         .shop-glass-title {
-            font-size: 1.2rem;
+            font-size: 1.25rem;
             font-weight: 700;
             color: #ecfeff;
             text-shadow: 0 0 10px rgba(34, 211, 238, 0.65);
@@ -53,8 +53,8 @@
         }
 
         .shop-glass-sub {
-            margin-top: 4px;
-            font-size: 0.85rem;
+            margin-top: 5px;
+            font-size: 0.9rem;
             color: #a5f3fc;
         }
     </style>
@@ -78,7 +78,7 @@
         var isLocalServer = /^(127\.|192\.168\.|10\.|172\.(1[6-9]|2[0-9]|3[0-1])\.)/.test(window.location.hostname);
         var isCurrentHTTPS = window.location.protocol === 'https:';
         if (isThisPS4 && goToHttps && !isLocalServer && isCurrentHTTPS) {
-            if (confirm("You are currently using HTTPS, which prevents loading payloads through a local bin/elf loader servers, switch to http instead? (recommended)")) {
+            if (confirm("أنت تستخدم اتصالاً آمناً، هل تريد التبديل إلى المسار المحلي لتحميل الملفات؟")) {
                 window.abortLoading = true;
                 window.location.replace("./");
             } else {
@@ -97,7 +97,7 @@
                 <div>
                     <button onclick="settingsPopup()"
                         class="settings-btn p-2 rounded-lg bg-gray-800 hover:bg-gray-700 transition-colors text-white/80 hover:text-white"
-                        title="Settings">
+                        title="الإعدادات">
                         <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor"
                             class="bi bi-gear" viewBox="0 0 16 16">
                             <path
@@ -108,7 +108,7 @@
                     </button>
                     <button onclick="aboutPopup()"
                         class="about-btn p-2 rounded-lg bg-gray-800 hover:bg-gray-700 transition-colors text-white/80 hover:text-white"
-                        title="About">
+                        title="حول المحل">
                         <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor"
                             viewBox="0 0 512 512">
                             <path
@@ -117,7 +117,7 @@
                     </button>
                     <button onclick="themePopup()"
                         class="theme-btn h-10 p-2 inline-flex items-center justify-center rounded-lg bg-gray-800 hover:bg-gray-700 transition-colors text-white/80 hover:text-white"
-                        title="Theme Customization">
+                        title="تخصيص المظهر">
                         <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
                             stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                             <circle cx="13.5" cy="6.5" r=".5" fill="currentColor" />
@@ -131,13 +131,13 @@
                 </div>
                 <button id="updateCache"
                     class="p-2 rounded-lg bg-gray-800 hover:bg-gray-700 transition-colors text-white/80 hover:text-white">
-                    Update Cache
+                    تحديث الكاش
                 </button>
             </header>
 
             <div class="shop-glass-banner" aria-label="هوية المحل">
-                <div class="shop-glass-title">الشرق لتجارة الوسائل الترفيهية</div>
-                <div class="shop-glass-sub">مضيف PS4 — الكوفة / النجف • WebKitty Host</div>
+                <div class="shop-glass-title">الشرق لتجارة الوسائل الترفيهية والإلكترونيات</div>
+                <div class="shop-glass-sub">خدمات PS4 والبرمجة — حي ميسان، الكوفة / النجف</div>
             </div>
 
             <!-- PS Button -->
@@ -154,11 +154,11 @@
                     </svg>
                 </div>
             </button>
-            <h3 class="text-white/70 text-lg mt-4" id="click-to-start-text"></h3>
+            <h3 class="text-white/70 text-lg mt-4" id="click-to-start-text">اضغط للبدء</h3>
             <button onclick="clearInterval(autoJbInterval);"
                 class="hidden mt-2 bg-red-600 hover:bg-red-700 p-3 rounded font-semibold transition-colors"
                 id="stopAutoJb">
-                Stop Auto Jailbreak
+                إيقاف التفعيل التلقائي
             </button>
 
             <div class="compatibilityMessage">
@@ -168,13 +168,12 @@
             <a class="hidden secondHostBtn bg-blue-600 hover:bg-blue-700 p-3 rounded font-semibold disabled:opacity-50 transition-colors text-white text-center"
                 href="./" style="text-decoration: none;">
                 <button
-                    class="bg-blue-600 hover:bg-blue-700 p-3 rounded font-semibold disabled:opacity-50 transition-colors text-white text-center">Load
-                    payloads using a PayLoader - Local host</button>
+                    class="bg-blue-600 hover:bg-blue-700 p-3 rounded font-semibold disabled:opacity-50 transition-colors text-white text-center">تحميل الملفات عبر المضيف المحلي</button>
             </a>
 
             <!-- Jailbreak flavor options -->
             <div id="choosejb-initial" class="bg-gray-800 p-6 rounded-lg shadow-xl text-center">
-                <h3 class="text-xl font-semibold mb-4">Choose your HEN flavor</h3>
+                <h3 class="text-xl font-semibold mb-4">اختر نكهة التفعيل</h3>
                 <div class="flex flex-col sm:flex-row justify-center gap-4 sm:gap-8 rtl:gap-4 sm:rtl:gap-8">
                     <label
                         class="flex items-center px-4 py-2 rounded-lg bg-gray-700/60 hover:bg-gray-700 transition-colors cursor-pointer shadow border-2 border-transparent focus-within:border-blue-500 w-full sm:w-auto mb-2 sm:mb-0"
@@ -213,11 +212,11 @@
                 <!-- Exploit console panel -->
                 <div id="exploit-status-panel" class="bg-gray-800 p-6 rounded-lg flex flex-col h-full w-full">
                     <div class="flex justify-between w-auto" style="align-items: baseline;">
-                        <h2 class="text-xl font-semibold mb-4" id="state">Exploit status</h2>
+                        <h2 class="text-xl font-semibold mb-4" id="state">حالة التفعيل</h2>
                         <button id="successRate" style="white-space: nowrap;"
                             class="text-base font-semibold duration-300 transform hover:scale-102 hover:border-bottom cursor-pointer"
                             onclick="clearStats()">
-                            Success rate
+                            نسبة النجاح
                         </button>
                     </div>
                     <div id="DebugConsole"
@@ -255,11 +254,11 @@
                                 <path
                                     d="M10.804 8 5 4.633v6.734L10.804 8zm.792-.696a.802.802 0 0 1 0 1.392l-6.363 3.692C4.713 12.69 4 12.345 4 11.692V4.308c0-.653.713-.998 1.233-.696l6.363 3.692z" />
                             </svg>
-                            <span id="exploitRunLabel">Click to start</span>
+                            <span id="exploitRunLabel">اضغط للبدء</span>
                         </button>
                         <button id="autoJbTempStop"
                             class="hidden flex items-center justify-center bg-yellow-600 hover:bg-yellow-700 p-2 rounded transition-colors">
-                            Pause Auto-Jailbreak Retries
+                            إيقاف محاولات التفعيل التلقائي مؤقتاً
                         </button>
                     </div>
                 </div>
@@ -269,12 +268,12 @@
                     <div class="flex justify-between">
                         <div>
                             <h2 class="text-xl font-semibold mb-4" id="payloads-section-title">
-                                Payloads
+                                الأدوات
                             </h2>
                             <header class="flex space-x-3 rtl:space-x-reverse hidden" id="header2">
                                 <button onclick="settingsPopup()"
                                     class="settings-btn p-2 rounded-lg bg-gray-800 hover:bg-gray-700 transition-colors text-white/80 hover:text-white"
-                                    title="Settings">
+                                    title="الإعدادات">
                                     <svg xmlns="http://www.w3.org/2000/svg" width="20" height="25" fill="currentColor"
                                         class="bi bi-gear" viewBox="0 0 16 16">
                                         <path
@@ -285,7 +284,7 @@
                                 </button>
                                 <button onclick="aboutPopup()"
                                     class="about-btn p-2 rounded-lg bg-gray-800 hover:bg-gray-700 transition-colors text-white/80 hover:text-white"
-                                    title="About">
+                                    title="حول المحل">
                                     <svg xmlns="http://www.w3.org/2000/svg" width="20" height="25" fill="currentColor"
                                         viewBox="0 0 512 512">
                                         <path
@@ -294,7 +293,7 @@
                                 </button>
                                 <button onclick="themePopup()"
                                     class="theme-btn h-10 p-2 inline-flex items-center justify-center rounded-lg bg-gray-800 hover:bg-gray-700 transition-colors text-white/80 hover:text-white"
-                                    title="Theme Customization">
+                                    title="تخصيص المظهر">
                                     <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24"
                                         fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
                                         stroke-linejoin="round">
@@ -309,19 +308,18 @@
                             </header>
                         </div>
                         <div class="flex items-center flex-col gap-2">
-                            <input type="text" id="ps4IpInput" title="PS4's IP (can be generated if the URL isn't localhost or 127.0.0.1)"
+                            <input type="text" id="ps4IpInput" title="عنوان IP الخاص بجهاز PS4"
                                 class="hidden bg-blue-600 hover:bg-blue-700 p-1 rounded font-semibold transition-colors text-white border-transparent text-center"
-                                placeholder="PS4 IP Address">
+                                placeholder="عنوان IP للجهاز">
                             <select style="background: transparent;" id="ps4FwSelect"
                                 class="hidden p-1 text-center rounded font-semibold transition-colors text-white">
-                                <option selected hidden>PS4 FW</option>
+                                <option selected hidden>إصدار النظام</option>
                                 <option value="4.50">4.50</option>
                                 <option value="4.55">4.55</option>
                                 <option value="4.70">4.70</option>
                                 <option value="4.71">4.71</option>
                                 <option value="4.72">4.72</option>
                                 <option value="4.73">4.73</option>
-                                <option value="4.71">4.71</option>
                                 <option value="4.74">4.74</option>
                                 <option value="5.00">5.00</option>
                                 <option value="5.01">5.01</option>
@@ -388,30 +386,30 @@
                             <li class="flex-1" role="presentation">
                                 <button class="w-full inline-block p-4 border-b-2 rounded-t-lg" id="tools-tab"
                                     data-tabs-target="#tools" type="button" role="tab" aria-controls="tools"
-                                    aria-selected="false">Tools</button>
+                                    aria-selected="false">أدوات</button>
                             </li>
                             <li class="flex-1" role="presentation">
                                 <button class="w-full inline-block p-4 border-b-2 rounded-t-lg" id="homebrew-tab"
                                     data-tabs-target="#homebrew" type="button" role="tab" aria-controls="homebrew"
-                                    aria-selected="false">Homebrew</button>
+                                    aria-selected="false">تطبيقات</button>
                             </li>
                             <li class="flex-1" role="presentation">
                                 <button
                                     class="w-full inline-block p-4 border-b-2 rounded-t-lg hover:text-gray-600 hover:border-gray-300 hover:text-gray-300"
                                     id="linux-tab" data-tabs-target="#linux" type="button" role="tab"
-                                    aria-controls="linux" aria-selected="false">Linux</button>
+                                    aria-controls="linux" aria-selected="false">لينكس</button>
                             </li>
                             <li id="advancedPayloadsTab" class="hidden flex-1" role="presentation">
                                 <button
                                     class="w-full inline-block p-4 border-b-2 rounded-t-lg hover:text-gray-600 hover:border-gray-300 hover:text-gray-300"
                                     id="advanced-tab" data-tabs-target="#advanced" type="button" role="tab"
-                                    aria-controls="advanced" aria-selected="false">Advanced</button>
+                                    aria-controls="advanced" aria-selected="false">متقدم</button>
                             </li>
                             <li class="hidden flex-1" id="customPayloadsTab" role="presentation">
                                 <button
                                     class="w-full inline-block p-4 border-b-2 rounded-t-lg hover:text-gray-600 hover:border-gray-300 hover:text-gray-300"
                                     id="custom-tab" data-tabs-target="#custom" type="button" role="tab"
-                                    aria-controls="custom" aria-selected="false">Custom</button>
+                                    aria-controls="custom" aria-selected="false">مخصص</button>
                             </li>
                         </ul>
                     </div>
@@ -432,8 +430,7 @@
                             </div>
                             <div class="hidden p-4 rounded-lg bg-gray-50 bg-gray-800" id="custom" role="tabpanel"
                                 aria-labelledby="custom-tab">
-                                <p class="text-sm text-white/80 mb-2" id="customPayloadUpload">Upload a custom payload
-                                    file</p>
+                                <p class="text-sm text-white/80 mb-2" id="customPayloadUpload">رفع ملف أداة مخصص</p>
                                 <div class="flex gap-2">
                                     <input type="file" id="customPayloadInput" style="width: 150px;"
                                         class="bg-gray-700 p-2 rounded flex-grow text-white border-transparent focus:ring-2 focus:ring-blue-500"
@@ -456,8 +453,7 @@
                         class="secondHostBtn w-full bg-blue-600 hover:bg-blue-700 p-3 rounded font-semibold disabled:opacity-50 transition-colors text-white text-center"
                         href="./" style="text-decoration: none;">
                         <button
-                            class="w-full bg-blue-600 hover:bg-blue-700 p-3 rounded font-semibold disabled:opacity-50 transition-colors text-white text-center">Load
-                            payloads using a payload loader - Local host</button>
+                            class="w-full bg-blue-600 hover:bg-blue-700 p-3 rounded font-semibold disabled:opacity-50 transition-colors text-white text-center">تحميل الملفات عبر المضيف المحلي</button>
                     </a>
                 </div>
             </div>
@@ -468,14 +464,14 @@
     <div class="fixed inset-0 bg-black/50 z-50 flex backdrop-blur-sm items-center justify-center p-4 hidden"
         id="about-popup-overlay">
         <div id="about-popup" class="bg-gray-800 p-6 rounded-lg shadow-xl w-full max-w-md">
-            <h2 class="text-2xl font-bold">الشرق لتجارة الوسائل الترفيهية</h2>
-            <div class="space-y-2 text-white/80">
-                <p>Version: 2.0 (WebKitty Base)</p>
-                <p>مضيف PS4 مخصص لعملاء المحل</p>
-                <p>Hosted on GitHub Pages</p>
+            <h2 class="text-2xl font-bold">الشرق لتجارة الوسائل الترفيهية والإلكترونيات</h2>
+            <div class="space-y-2 text-white/80 mt-2">
+                <p>خدمات PS4 والبرمجة والصيانة</p>
+                <p>العنوان: حي ميسان، الكوفة / النجف</p>
+                <p>الإصدارات المدعومة: 4.50-5.07 و 6.00 - 14.04</p>
             </div>
             <div id="PS4FWOK" class="mt-4">
-                <h3 class="text-l font-bold mb-4">Supported PS4 firmware</h3>
+                <h3 class="text-l font-bold mb-4">إصدارات النظام المدعومة</h3>
                 <div id="listfw" class="grid-cols-4 text-sm text-white/70 mb-4">
                     <p id="fw450-507">4.50-5.07</p>
                     <p id="fw67">6.7x</p>
@@ -491,39 +487,11 @@
                 </div>
             </div>
             <small id="payloaderFirmwareSemiSupported">
-                <i class="text-white/70">* Loading payloads through a HEN Payload Loader server is supported.</i>
+                <i class="text-white/70">* يدعم إرسال الملفات عبر خادم التحميل المحلي.</i>
             </small>
-            <h3 class="text-l font-bold mt-4 mb-2" id="creditsHeader">Credits</h3>
-            <div class="flex flex-wrap justify-around text-sm text-white/70 mb-2">
-                <p>abc</p>
-                <p>sleirsgoevy</p>
-                <p>TheFlow</p>
-                <p>Flatz</p>
-                <p>Al Azif</p>
-            </div>
-            <div class="flex flex-wrap justify-around text-sm text-white/70 mt-2">
-                <p>Nathan Fargo</p>
-                <p>ufm42</p>
-                <p>Egycnq</p>
-                <p>Fire30</p>
-            </div>
-            <div class="flex flex-wrap justify-around text-sm text-white/70 mt-2">
-                <p>Jordy</p>
-                <p>Sonic-Iso</p>
-                <p>Feyzee61</p>
-                <p>Raw Game</p>
-                <p>m0zz</p>
-            </div>
-            <div class="flex flex-wrap justify-around text-sm text-white/70 mt-2">
-                <p>ArabPixel</p>
-                <p>Dr.Yenyen</p>
-                <p>Teligin174</p>
-                <p>Payloads' devs</p>
-            </div>
-
             <button onclick="aboutPopup()"
                 class="mt-6 w-full bg-blue-600 hover:bg-blue-700 p-3 rounded font-semibold transition-colors"
-                id="close-about">Close</button>
+                id="close-about">إغلاق</button>
         </div>
     </div>
 
@@ -532,46 +500,42 @@
         id="settings-popup-overlay">
         <div id="settings-popup"
             class="bg-gray-800 p-6 rounded-lg shadow-xl w-full max-w-lg max-h-[90vh] overflow-y-auto">
-            <h2 class="text-2xl font-bold mb-4">WebKitty settings</h2>
+            <h2 class="text-2xl font-bold mb-4">إعدادات النظام</h2>
             <div id="chooseGoldHEN" class="mb-4">
-                <h3 class="text-lg font-semibold mb-2" id="ghVer">GoldHEN Versions</h3>
+                <h3 class="text-lg font-semibold mb-2" id="ghVer">إصدارات GoldHEN</h3>
                 <div class="radio-group space-y-2">
                     <label class="flex items-center text-white/80">
                         <input type="radio" name="goldhen" value="GHv2.4b19" onchange="setGoldHENVer(this.value);">
                         <p>GoldHEN v2.4b19 - </p>
-                        <pre id="latestVer"> Latest</pre>
+                        <pre id="latestVer"> الأحدث</pre>
                     </label>
                     <details>
-                        <summary>Other versions</summary>
+                        <summary>إصدارات أخرى</summary>
                         <label class="flex items-center text-white/80">
                             <input type="radio" name="goldhen" value="GHv2.4b18.14" onchange="setGoldHENVer(this.value);">
                             <p>GoldHEN v2.4b18.14</p>
                         </label>
                         <label class="flex items-center text-white/80">
-                            <input type="radio" name="goldhen" value="GHv2.4b18.13"
-                                onchange="setGoldHENVer(this.value);">
+                            <input type="radio" name="goldhen" value="GHv2.4b18.13" onchange="setGoldHENVer(this.value);">
                             <p>GoldHEN v2.4b18.13</p>
                         </label>
                         <label class="flex items-center text-white/80">
-                            <input type="radio" name="goldhen" value="GHv2.4b18.12"
-                                onchange="setGoldHENVer(this.value);">
+                            <input type="radio" name="goldhen" value="GHv2.4b18.12" onchange="setGoldHENVer(this.value);">
                             <p>GoldHEN v2.4b18.12</p>
                         </label>
                         <label class="flex items-center text-white/80">
-                            <input type="radio" name="goldhen" value="GHv2.4b18.10"
-                                onchange="setGoldHENVer(this.value);">
+                            <input type="radio" name="goldhen" value="GHv2.4b18.10" onchange="setGoldHENVer(this.value);">
                             <p>GoldHEN v2.4b18.10</p>
                         </label>
                         <label class="flex items-center text-white/80">
-                            <input type="radio" name="goldhen" value="GHv2.4b18.9"
-                                onchange="setGoldHENVer(this.value);">
+                            <input type="radio" name="goldhen" value="GHv2.4b18.9" onchange="setGoldHENVer(this.value);">
                             <p>GoldHEN v2.4b18.9</p>
                         </label>
                     </details>
                 </div>
             </div>
             <div id="chooseExploitChain" class="mb-4">
-                <h3 class="text-lg font-semibold mb-2" id="exploitChainTitle">Exploit Chain</h3>
+                <h3 class="text-lg font-semibold mb-2" id="exploitChainTitle">سلسلة التفعيل</h3>
                 <div class="radio-group space-y-2 flex flex-wrap">
                     <label class="flex items-center text-white/80" id="modularLapseExp">
                         <input type="radio" name="exploitChain" value="0" onchange="exploitChain(this.value);">
@@ -632,62 +596,66 @@
                 </div>
             </div>
             <div id="advancedPayloads" class="mb-6">
-                <h3 class="text-lg font-semibold mb-2" id="optionsHeader">Options</h3>
+                <h3 class="text-lg font-semibold mb-2" id="optionsHeader">خيارات</h3>
                 <div class="radio-group flex flex-wrap mb-4">
                     <label class="flex items-center text-white/80">
                         <input type="checkbox" id="advancedPayloadsInput" onclick="setAdvancedPayloads(this.checked)">
-                        <p id="showAdvancedPayloads">Show Advanced Payloads</p>
+                        <p id="showAdvancedPayloads">إظهار الأدوات المتقدمة</p>
                     </label>
                 </div>
                 <div class="flex">
                     <label id="autoJbOption" class="flex items-center text-white/80">
                         <input type="checkbox" id="autoJb" onclick="setAutoJb(this.checked)">
-                        <p id="autoJbText">Auto Jailbreak</p>
+                        <p id="autoJbText">تفعيل تلقائي</p>
                     </label>
                     <div id="autoJbTimer">
                         <button class="bg-blue-600 hover:bg-blue-700 p-2 rounded font-semibold transition-colors"
-                            onclick="changeAutoJbTimer('+')" aria-label="Increase delay">+</button>
-                        <p id="autoJbTimerTextWrapper"><span id="autoJbTimerText">-</span><span>s</span></p>
+                            onclick="changeAutoJbTimer('+')" aria-label="زيادة التأخير">+</button>
+                        <p id="autoJbTimerTextWrapper"><span id="autoJbTimerText">-</span><span>ث</span></p>
                         <button class="bg-blue-600 hover:bg-blue-700 p-2 rounded font-semibold transition-colors"
-                            onclick="changeAutoJbTimer('-')" aria-label="Decrease delay">-</button>
+                            onclick="changeAutoJbTimer('-')" aria-label="تقليل التأخير">-</button>
                     </div>
                 </div>
                 <label id="autoJbContainer" class="flex items-center text-white/80">
                     <input type="checkbox" id="autoJbRetry" onclick="setAutoJbRetry(this.checked)">
-                    <p id="autoJbRetryText">Auto-Retry Jailbreak</p>
+                    <p id="autoJbRetryText">إعادة المحاولة تلقائياً</p>
                 </label>
                 <label id="reloadAfterJb" class="flex items-center text-white/80">
                     <input type="checkbox" id="reloadAfterJbInput" onclick="setReloadAfterJb(this.checked)">
-                    <p id="reloadAfterJbText">Reload After a successful Jailbreak</p>
+                    <p id="reloadAfterJbText">إعادة تحميل الصفحة بعد نجاح التفعيل</p>
                 </label>
                 <label id="bareboneJBOption" class="flex items-center text-white/80">
                     <input type="checkbox" id="bareboneJBInput" onclick="setBareboneJB(this.checked)">
-                    <p id="bareboneJB">Barebone Jailbreak Experience</p>
+                    <p id="bareboneJB">وضع التفعيل السريع</p>
                 </label>
             </div>
             <button onclick="ipGuess()"
                 class="hidden bg-blue-600 hover:bg-blue-700 p-3 rounded font-semibold transition-colors"
                 id="scanPayLoader">
-                Scan for payload loader server
+                فحص خادم التحميل
             </button>
             <button onclick="shutdownServer()"
                 class="hidden mt-2 bg-red-600 hover:bg-red-700 p-3 rounded font-semibold transition-colors"
                 id="shutdownServerBtn">
-                Shutdown Server
+                إيقاف الخادم
             </button>
             <button onclick="settingsPopup()"
                 class="mt-6 w-full bg-blue-600 hover:bg-blue-700 p-3 rounded font-semibold transition-colors"
-                id="close-settings">Close</button>
+                id="close-settings">إغلاق</button>
         </div>
     </div>
 
     <div class="fixed inset-0 bg-black/50 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden"
         id="theme-popup-overlay">
         <div id="theme-popup" class="bg-gray-800 p-6 rounded-lg shadow-xl w-full max-w-lg max-h-[90vh] overflow-y-auto">
-            <h2 class="text-2xl font-bold mb-4">Customization Settings</h2>
+            <h2 class="text-2xl font-bold mb-4">إعدادات التخصيص</h2>
             <div id="chooselang" class="mb-6">
-                <h3 class="text-lg font-semibold mb-2">Language</h3>
+                <h3 class="text-lg font-semibold mb-2">اللغة</h3>
                 <div class="radio-group space-y-2 flex flex-wrap">
+                    <label class="flex items-center text-white/80">
+                        <input type="radio" name="language" value="ar" class="ml-2" onchange="saveLanguage(this.value);">
+                        <p>العربية</p>
+                    </label>
                     <label class="flex items-center text-white/80">
                         <input type="radio" name="language" value="en" class="ml-2" onchange="saveLanguage(this.value);">
                         <p>English</p>
@@ -696,95 +664,51 @@
                         <input type="radio" name="language" value="fa" class="ml-2" onchange="saveLanguage(this.value);">
                         <p>فارسی</p>
                     </label>
-                    <label class="flex items-center text-white/80">
-                        <input type="radio" name="language" value="ar" class="ml-2" onchange="saveLanguage(this.value);">
-                        <p>العربية</p>
-                    </label>
-                    <label class="flex items-center text-white/80">
-                        <input type="radio" name="language" value="ru" class="ml-2" onchange="saveLanguage(this.value);">
-                        <p>Русский</p>
-                    </label>
-                    <label class="flex items-center text-white/80">
-                        <input type="radio" name="language" value="es" class="ml-2" onchange="saveLanguage(this.value);">
-                        <p>Español</p>
-                    </label>
-                    <label class="flex items-center text-white/80">
-                        <input type="radio" name="language" value="tr" class="ml-2" onchange="saveLanguage(this.value);">
-                        <p>Türkçe</p>
-                    </label>
-                    <label class="flex items-center text-white/80">
-                        <input type="radio" name="language" value="de" class="ml-2" onchange="saveLanguage(this.value);">
-                        <p>Deutsch</p>
-                    </label>
-                    <label class="flex items-center text-white/80">
-                        <input type="radio" name="language" value="zh-cn" class="ml-2" onchange="saveLanguage(this.value);">
-                        <p>简体中文</p>
-                    </label>
-                    <label class="flex items-center text-white/80">
-                        <input type="radio" name="language" value="pt-br" class="ml-2" onchange="saveLanguage(this.value);">
-                        <p>Português (Brasil)</p>
-                    </label>
-                    <label class="flex items-center text-white/80">
-                        <input type="radio" name="language" value="az" class="ml-2" onchange="saveLanguage(this.value);">
-                        <p>Azərbaycan</p>
-                    </label>
-                    <label class="flex items-center text-white/80">
-                        <input type="radio" name="language" value="vi-vn" class="ml-2" onchange="saveLanguage(this.value);">
-                        <p>Tiếng Việt</p>
-                    </label>
-                    <label class="flex items-center text-white/80">
-                        <input type="radio" name="language" value="idn" class="ml-2" onchange="saveLanguage(this.value);">
-                        <p>Bahasa Indonesia</p>
-                    </label>
-                    <label class="flex items-center text-white/80">
-                        <input type="radio" name="language" value="ja" class="ml-2" onchange="saveLanguage(this.value);">
-                        <p>日本語</p>
-                    </label>
                 </div>
             </div>
             <div id="chooseTheme" class="mb-4 flex">
-                <h3 class="text-lg font-semibold mb-2" id="layout">Layout</h3>
+                <h3 class="text-lg font-semibold mb-2" id="layout">التخطيط</h3>
                 <div class="radio-group space-y-2 flex flex-wrap flex-row" id="layouts">
                     <label class="flex items-center text-white/80">
                         <input type="radio" name="theme" value="index" onchange="setLayout(this.value);">
-                        <p id="defaultTheme">Default</p>
+                        <p id="defaultTheme">افتراضي</p>
                     </label>
                     <label class="flex items-center text-white/80">
                         <input type="radio" name="theme" value="compact" onchange="setLayout(this.value);">
-                        <p id="compactTheme">Compact</p>
+                        <p id="compactTheme">مدمج</p>
                     </label>
                 </div>
-                <h3 class="text-lg font-semibold mb-2" id="themeWord">Theme</h3>
+                <h3 class="text-lg font-semibold mb-2" id="themeWord">الثيم</h3>
                 <div class="radio-group space-y-2 flex flex-wrap" id="colors">
                     <label class="flex items-center text-white/80">
                         <input type="radio" name="colorTheme" value="default" onchange="setTheme(this.value);">
-                        <p id="defaultColor">Default</p>
+                        <p id="defaultColor">افتراضي</p>
                     </label>
                     <label class="flex items-center text-white/80">
                         <input type="radio" name="colorTheme" value="vibrant" onchange="setTheme(this.value);">
-                        <p id="vibrantColor">Vibrant</p>
+                        <p id="vibrantColor">نابض</p>
                     </label>
                     <label class="flex items-center text-white/80">
                         <input type="radio" name="colorTheme" value="catppuccino" onchange="setTheme(this.value);">
-                        <p id="catppuccinoColor">Catppuccino</p>
+                        <p id="catppuccinoColor">كابتشينو</p>
                     </label>
                 </div>
             </div>
             <button onclick="themePopup()"
                 class="mt-6 w-full bg-blue-600 hover:bg-blue-700 p-3 rounded font-semibold transition-colors"
-                id="close-theme">Close</button>
+                id="close-theme">إغلاق</button>
         </div>
     </div>
 
     <div class="fixed inset-0 bg-black/50 z-50 flex backdrop-blur-sm items-center justify-center p-4 hidden"
         id="choose-fanThreshold-overlay">
         <div id="choose-fanThreshold" class="bg-gray-800 p-6 rounded-lg shadow-xl w-full max-w-md">
-            <h2 class="text-2xl font-bold mb-4">Fan Threshold</h2>
+            <h2 class="text-2xl font-bold mb-4">حد المروحة</h2>
             <div class="space-y-2 text-white/80">
-                <p>Sets the temperature threshold where the fan will kick into turbo.</p>
+                <p>تحديد درجة الحرارة التي تبدأ عندها المروحة بالسرعة القصوى.</p>
             </div>
             <div class="mt-6">
-                <h3 class="text-l font-bold mb-4">Select a temperature</h3>
+                <h3 class="text-l font-bold mb-4">اختر درجة الحرارة</h3>
                 <div class="flex justify-around gap-2 text-sm text-white/70 w-full">
                     <button class="mt-6 hover:bg-blue-700 p-3 rounded font-semibold transition-colors" id="60"
                         onclick="loadFanThreshold(this.id);">60°C</button>
@@ -799,12 +723,12 @@
 
             <div id="defaultTempDiv" class="flex justify-center gap-2 flex-col">
                 <small class="text-center">&#8593;</small>
-                <small class="text-center" id="defaultTemp">Default</small>
+                <small class="text-center" id="defaultTemp">افتراضي</small>
             </div>
             <button onclick="chooseFanThreshold()"
                 class="mt-4 w-full bg-blue-600 hover:bg-blue-700 p-3 rounded font-semibold transition-colors"
                 id="close-fanChoose">
-                Close</button>
+                إغلاق</button>
         </div>
     </div>
 
@@ -828,20 +752,20 @@
         }
 
         window.onerror = function (msg, url, lineno, colno, error) {
-            var stack = error && error.stack ? error.stack : 'No stack trace';
-            var details = 'URL: ' + url + '\nLine: ' + lineno + ', Col: ' + colno + '\n\n' + stack;
+            var stack = error && error.stack ? error.stack : 'لا يوجد تتبع للخطأ';
+            var details = 'الملف: ' + url + '\nالسطر: ' + lineno + '، العمود: ' + colno + '\n\n' + stack;
             console.error('[onerror]', msg, url, lineno, colno, stack);
-            reportGlobalError('Error: ' + msg, details);
+            reportGlobalError('خطأ: ' + msg, details);
             return true;
         };
 
         window.addEventListener('unhandledrejection', function (event) {
             var reason = event.reason;
             var msg = reason instanceof Error
-                ? reason.message + '\n\nStack:\n' + reason.stack
+                ? reason.message + '\n\nالتفاصيل:\n' + reason.stack
                 : String(reason);
             console.error('[unhandledrejection]', reason);
-            reportGlobalError('Unhandled Promise Rejection:', msg);
+            reportGlobalError('رفض غير معالج:', msg);
         });
 
         var ua = navigator.userAgent;
@@ -887,11 +811,55 @@
     <script src="./includes/js/events.js"></script>
     <script src="./includes/js/payloadsHandler.js"></script>
     <script>
+        function enforceShopArabicBranding() {
+            var shopName = 'الشرق لتجارة الوسائل الترفيهية والإلكترونيات';
+            document.title = shopName;
+
+            var exactMap = {
+                'Update Cache': 'تحديث الكاش',
+                'Click to start': 'اضغط للبدء',
+                'Choose your HEN flavor': 'اختر نكهة التفعيل',
+                'Exploit status': 'حالة التفعيل',
+                'Success rate': 'نسبة النجاح',
+                'Payloads': 'الأدوات',
+                'Tools': 'أدوات',
+                'Homebrew': 'تطبيقات',
+                'Linux': 'لينكس',
+                'Advanced': 'متقدم',
+                'Custom': 'مخصص',
+                'WebKitty settings': 'إعدادات النظام',
+                'About WebKitty': shopName,
+                'Hosted on GitHub': shopName,
+                'Hosted on GitHub Pages': shopName,
+                'Stop Auto Jailbreak': 'إيقاف التفعيل التلقائي',
+                'Pause Auto-Jailbreak Retries': 'إيقاف محاولات التفعيل التلقائي مؤقتاً'
+            };
+
+            document.querySelectorAll('h1, h2, h3, p, button, span, label, small, title').forEach(function (el) {
+                if (el.children.length === 0) {
+                    var txt = el.textContent.trim();
+                    if (exactMap[txt]) {
+                        el.textContent = exactMap[txt];
+                    } else if (/webkitty|arabpixel/i.test(txt)) {
+                        el.textContent = shopName;
+                    }
+                }
+            });
+
+            var fwMsg = document.getElementById('PS4FW');
+            if (fwMsg && /not on a PS4/i.test(fwMsg.textContent)) {
+                fwMsg.textContent = 'يرجى فتح الصفحة من متصفح جهاز PS4';
+            }
+        }
+
         document.addEventListener('DOMContentLoaded', function () {
             if (window.abortLoading) return;
             if (typeof loadSettings === 'function') {
                 loadSettings();
             }
+            enforceShopArabicBranding();
+            setTimeout(enforceShopArabicBranding, 300);
+            setTimeout(enforceShopArabicBranding, 1000);
         });
     </script>
 </body>
