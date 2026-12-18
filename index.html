@@ -1,34 +1,63 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ar" dir="rtl">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1">
-    <title>WebKitty</title>
+    <title>الشرق لتجارة الوسائل الترفيهية | WebKitty</title>
     <meta name="description"
-        content="WebKitty is a user-friendly, feature-rich PS4 exploit host for 4.50-5.07 & 6.00 - 14.04." />
-    <meta name="author" content="ArabPixel">
+        content="الشرق لتجارة الوسائل الترفيهية — مضيف PS4 مبني على WebKitty لإصدارات 4.50-5.07 و 6.00 - 14.04." />
+    <meta name="author" content="الشرق لتجارة الوسائل الترفيهية (ArabPixel Base)">
     <meta name="keywords"
-        content="PS4, PlayStation 4, webkit exploit, jailbreak, psfree lapse, cssfontface, WebKitty, PSFree Enhanced, cssfontface, lapse, netctrl, slopkit, relapse">
-
+        content="PS4, PlayStation 4, webkit exploit, jailbreak, psfree lapse, cssfontface, WebKitty, PSFree Enhanced, lapse, netctrl, slopkit, relapse">
 
     <!-- Facebook / Discord / WhatsApp -->
     <meta property="og:type" content="website">
-    <meta property="og:title" content="WebKitty">
+    <meta property="og:title" content="الشرق لتجارة الوسائل الترفيهية | WebKitty">
     <meta property="og:description"
-        content="WebKitty is a user-friendly, feature-rich PS4 exploit host for 4.50-5.07 & 6.00 - 14.04.">
-    <meta property="og:image" content="http://webkitty.arabpixel.net/includes/assets/icons/webkitty.svg">
-    <meta property="og:url" content="http://webkitty.arabpixel.net">
+        content="الشرق لتجارة الوسائل الترفيهية — مضيف PS4 لإصدارات 4.50-5.07 و 6.00 - 14.04.">
+    <meta property="og:image" content="./includes/assets/icons/webkitty.svg">
+    <meta property="og:url" content="https://wwddf1392-oss.github.io/Al-Sharq-Electronics-Trading-/">
 
     <!-- Twitter / X -->
     <meta name="twitter:card" content="summary">
-    <meta name="twitter:title" content="WebKitty">
+    <meta name="twitter:title" content="الشرق لتجارة الوسائل الترفيهية | WebKitty">
     <meta name="twitter:description"
-        content="WebKitty is a user-friendly, feature-rich PS4 exploit host for 4.50-5.07 & 6.00 - 14.04.">
-    <meta name="twitter:image" content="http://webkitty.arabpixel.net/includes/assets/icons/webkitty.svg">
+        content="الشرق لتجارة الوسائل الترفيهية — مضيف PS4 لإصدارات 4.50-5.07 و 6.00 - 14.04.">
+    <meta name="twitter:image" content="./includes/assets/icons/webkitty.svg">
     <link rel="icon" href="./includes/assets/icons/favicon.ico" type="image/x-icon">
     <link rel="stylesheet" id="main-stylesheet" href="">
     <link rel="stylesheet" id="color-stylesheet" href="">
+    <style>
+        .shop-glass-banner {
+            margin: 76px auto 14px;
+            padding: 12px 18px;
+            max-width: 760px;
+            width: calc(100% - 24px);
+            text-align: center;
+            direction: rtl;
+            background: rgba(10, 15, 29, 0.72);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(34, 211, 238, 0.55);
+            border-radius: 14px;
+            box-shadow: 0 0 18px rgba(34, 211, 238, 0.22), inset 0 0 12px rgba(59, 130, 246, 0.14);
+        }
+
+        .shop-glass-title {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: #ecfeff;
+            text-shadow: 0 0 10px rgba(34, 211, 238, 0.65);
+            letter-spacing: 0.2px;
+        }
+
+        .shop-glass-sub {
+            margin-top: 4px;
+            font-size: 0.85rem;
+            color: #a5f3fc;
+        }
+    </style>
     <script>
         // Prevent "Theme Flash" by applying the href before the body renders
         var savedTheme = localStorage.getItem('theme') || "index";
@@ -40,12 +69,10 @@
             document.getElementById('color-stylesheet').setAttribute('href', './includes/css/colors/' + savedColor + '.css');
         }
         var rtlLangs = ["ar", "fa"];
-        if (rtlLangs.indexOf(localStorage.getItem('language')) !== -1)
-            document.dir = "rtl";
-        else
-            document.dir = "ltr";
+        var savedLang = localStorage.getItem('language') || "ar";
+        document.dir = (rtlLangs.indexOf(savedLang) !== -1) ? "rtl" : "ltr";
 
-        // redirect to http request
+        // Keep local HTTP payload-loader compatibility without redirecting off this host
         var goToHttps = localStorage.getItem("dontHTTPS") != "1";
         var isThisPS4 = navigator.userAgent.indexOf("PlayStation 4") !== -1;
         var isLocalServer = /^(127\.|192\.168\.|10\.|172\.(1[6-9]|2[0-9]|3[0-1])\.)/.test(window.location.hostname);
@@ -53,7 +80,7 @@
         if (isThisPS4 && goToHttps && !isLocalServer && isCurrentHTTPS) {
             if (confirm("You are currently using HTTPS, which prevents loading payloads through a local bin/elf loader servers, switch to http instead? (recommended)")) {
                 window.abortLoading = true;
-                window.location.href = "http://webkitty.arabpixel.net";
+                window.location.replace("./");
             } else {
                 localStorage.setItem("dontHTTPS", "1");
             }
@@ -108,6 +135,11 @@
                 </button>
             </header>
 
+            <div class="shop-glass-banner" aria-label="هوية المحل">
+                <div class="shop-glass-title">الشرق لتجارة الوسائل الترفيهية</div>
+                <div class="shop-glass-sub">مضيف PS4 — الكوفة / النجف • WebKitty Host</div>
+            </div>
+
             <!-- PS Button -->
             <button id="pslogo">
                 <div id="ps-logo-container"
@@ -134,10 +166,10 @@
                 <p id="exploitChainLabel" class="text-white/70 text-lg mb-4">-</p>
             </div>
             <a class="hidden secondHostBtn bg-blue-600 hover:bg-blue-700 p-3 rounded font-semibold disabled:opacity-50 transition-colors text-white text-center"
-                href="http://webkitty.arabpixel.net/" style="text-decoration: none;">
+                href="./" style="text-decoration: none;">
                 <button
                     class="bg-blue-600 hover:bg-blue-700 p-3 rounded font-semibold disabled:opacity-50 transition-colors text-white text-center">Load
-                    payloads using a PayLoader - External link</button>
+                    payloads using a PayLoader - Local host</button>
             </a>
 
             <!-- Jailbreak flavor options -->
@@ -422,26 +454,25 @@
                     </div>
                     <a hidden
                         class="secondHostBtn w-full bg-blue-600 hover:bg-blue-700 p-3 rounded font-semibold disabled:opacity-50 transition-colors text-white text-center"
-                        href="http://webkitty.arabpixel.net/" style="text-decoration: none;">
+                        href="./" style="text-decoration: none;">
                         <button
                             class="w-full bg-blue-600 hover:bg-blue-700 p-3 rounded font-semibold disabled:opacity-50 transition-colors text-white text-center">Load
-                            payloads using a payload loader - External link</button>
+                            payloads using a payload loader - Local host</button>
                     </a>
                 </div>
             </div>
         </section>
     </main>
 
-
     <!-- Popups -->
     <div class="fixed inset-0 bg-black/50 z-50 flex backdrop-blur-sm items-center justify-center p-4 hidden"
         id="about-popup-overlay">
         <div id="about-popup" class="bg-gray-800 p-6 rounded-lg shadow-xl w-full max-w-md">
-            <h2 class="text-2xl font-bold">About WebKitty</h2>
+            <h2 class="text-2xl font-bold">الشرق لتجارة الوسائل الترفيهية</h2>
             <div class="space-y-2 text-white/80">
-                <p>Version: 2.0</p>
-                <p>A feature rich exploit host to jailbreak your PS4</p>
-                <p>Hosted on GitHub</p>
+                <p>Version: 2.0 (WebKitty Base)</p>
+                <p>مضيف PS4 مخصص لعملاء المحل</p>
+                <p>Hosted on GitHub Pages</p>
             </div>
             <div id="PS4FWOK" class="mt-4">
                 <h3 class="text-l font-bold mb-4">Supported PS4 firmware</h3>
@@ -502,7 +533,6 @@
         <div id="settings-popup"
             class="bg-gray-800 p-6 rounded-lg shadow-xl w-full max-w-lg max-h-[90vh] overflow-y-auto">
             <h2 class="text-2xl font-bold mb-4">WebKitty settings</h2>
-            <!-- Choose GoldHEN version -->
             <div id="chooseGoldHEN" class="mb-4">
                 <h3 class="text-lg font-semibold mb-2" id="ghVer">GoldHEN Versions</h3>
                 <div class="radio-group space-y-2">
@@ -614,7 +644,6 @@
                         <input type="checkbox" id="autoJb" onclick="setAutoJb(this.checked)">
                         <p id="autoJbText">Auto Jailbreak</p>
                     </label>
-                    
                     <div id="autoJbTimer">
                         <button class="bg-blue-600 hover:bg-blue-700 p-2 rounded font-semibold transition-colors"
                             onclick="changeAutoJbTimer('+')" aria-label="Increase delay">+</button>
@@ -656,74 +685,59 @@
         id="theme-popup-overlay">
         <div id="theme-popup" class="bg-gray-800 p-6 rounded-lg shadow-xl w-full max-w-lg max-h-[90vh] overflow-y-auto">
             <h2 class="text-2xl font-bold mb-4">Customization Settings</h2>
-            <!-- Language chooser -->
             <div id="chooselang" class="mb-6">
                 <h3 class="text-lg font-semibold mb-2">Language</h3>
                 <div class="radio-group space-y-2 flex flex-wrap">
-                    <!-- Language options -->
                     <label class="flex items-center text-white/80">
-                        <input type="radio" name="language" value="en" class="ml-2"
-                            onchange="saveLanguage(this.value);">
+                        <input type="radio" name="language" value="en" class="ml-2" onchange="saveLanguage(this.value);">
                         <p>English</p>
                     </label>
                     <label class="flex items-center text-white/80">
-                        <input type="radio" name="language" value="fa" class="ml-2"
-                            onchange="saveLanguage(this.value);">
+                        <input type="radio" name="language" value="fa" class="ml-2" onchange="saveLanguage(this.value);">
                         <p>فارسی</p>
                     </label>
                     <label class="flex items-center text-white/80">
-                        <input type="radio" name="language" value="ar" class="ml-2"
-                            onchange="saveLanguage(this.value); ">
+                        <input type="radio" name="language" value="ar" class="ml-2" onchange="saveLanguage(this.value);">
                         <p>العربية</p>
                     </label>
                     <label class="flex items-center text-white/80">
-                        <input type="radio" name="language" value="ru" class="ml-2"
-                            onchange="saveLanguage(this.value); ">
+                        <input type="radio" name="language" value="ru" class="ml-2" onchange="saveLanguage(this.value);">
                         <p>Русский</p>
                     </label>
                     <label class="flex items-center text-white/80">
-                        <input type="radio" name="language" value="es" class="ml-2"
-                            onchange="saveLanguage(this.value);">
-                        <p>Espa&ntilde;ol</p>
+                        <input type="radio" name="language" value="es" class="ml-2" onchange="saveLanguage(this.value);">
+                        <p>Español</p>
                     </label>
                     <label class="flex items-center text-white/80">
-                        <input type="radio" name="language" value="tr" class="ml-2"
-                            onchange="saveLanguage(this.value);">
-                        <p>T&uuml;rk&ccedil;e</p>
+                        <input type="radio" name="language" value="tr" class="ml-2" onchange="saveLanguage(this.value);">
+                        <p>Türkçe</p>
                     </label>
                     <label class="flex items-center text-white/80">
-                        <input type="radio" name="language" value="de" class="ml-2"
-                            onchange="saveLanguage(this.value);">
+                        <input type="radio" name="language" value="de" class="ml-2" onchange="saveLanguage(this.value);">
                         <p>Deutsch</p>
                     </label>
                     <label class="flex items-center text-white/80">
-                        <input type="radio" name="language" value="zh-cn" class="ml-2"
-                            onchange="saveLanguage(this.value);">
+                        <input type="radio" name="language" value="zh-cn" class="ml-2" onchange="saveLanguage(this.value);">
                         <p>简体中文</p>
                     </label>
                     <label class="flex items-center text-white/80">
-                        <input type="radio" name="language" value="pt-br" class="ml-2"
-                            onchange="saveLanguage(this.value);">
+                        <input type="radio" name="language" value="pt-br" class="ml-2" onchange="saveLanguage(this.value);">
                         <p>Português (Brasil)</p>
                     </label>
                     <label class="flex items-center text-white/80">
-                        <input type="radio" name="language" value="az" class="ml-2"
-                            onchange="saveLanguage(this.value);">
+                        <input type="radio" name="language" value="az" class="ml-2" onchange="saveLanguage(this.value);">
                         <p>Azərbaycan</p>
                     </label>
                     <label class="flex items-center text-white/80">
-                        <input type="radio" name="language" value="vi-vn" class="ml-2"
-                            onchange="saveLanguage(this.value);">
+                        <input type="radio" name="language" value="vi-vn" class="ml-2" onchange="saveLanguage(this.value);">
                         <p>Tiếng Việt</p>
                     </label>
                     <label class="flex items-center text-white/80">
-                        <input type="radio" name="language" value="idn" class="ml-2"
-                            onchange="saveLanguage(this.value);">
+                        <input type="radio" name="language" value="idn" class="ml-2" onchange="saveLanguage(this.value);">
                         <p>Bahasa Indonesia</p>
                     </label>
                     <label class="flex items-center text-white/80">
-                        <input type="radio" name="language" value="ja" class="ml-2"
-                            onchange="saveLanguage(this.value);">
+                        <input type="radio" name="language" value="ja" class="ml-2" onchange="saveLanguage(this.value);">
                         <p>日本語</p>
                     </label>
                 </div>
@@ -740,7 +754,6 @@
                         <p id="compactTheme">Compact</p>
                     </label>
                 </div>
-                <!-- Color  -->
                 <h3 class="text-lg font-semibold mb-2" id="themeWord">Theme</h3>
                 <div class="radio-group space-y-2 flex flex-wrap" id="colors">
                     <label class="flex items-center text-white/80">
@@ -796,7 +809,6 @@
     </div>
 
     <script>
-        // Global Error Tracker
         function reportGlobalError(title, details) {
             var errorConsole = document.getElementById('console');
             if (!errorConsole) return;
@@ -823,7 +835,6 @@
             return true;
         };
 
-        // Catch unhandled promise rejections
         window.addEventListener('unhandledrejection', function (event) {
             var reason = event.reason;
             var msg = reason instanceof Error
@@ -840,8 +851,6 @@
         window.exploitsetup672_result = 0;
 
         var jailbreakNow = sessionStorage.getItem("jailbreakNow") != null;
-        // Load 6.7x entrypoint if needed conditionally
-        // This MUST run before DOMContentLoaded for the exploit timing to work.
         if (isPS4 && is67x && jailbreakNow) {
             try {
                 var xhr = new XMLHttpRequest();
@@ -851,7 +860,6 @@
                     eval.call(top.window, xhr.responseText);
                 }
             } catch (e) {
-                // Non-breaking. the entrypoint check in badHoistJailbreak() will handle failure
                 console.error("Early entrypoint hook failed: " + e.message);
             }
         }
@@ -862,7 +870,6 @@
     <script src="./includes/js/utilities.js"></script>
     <script src="./includes/js/HENs.js"></script>
     <script src="./includes/js/checkFw.js"></script>
-    <!-- Choose jailbreak.js or jailbreak-legacy.js for older browsers, generated with Babel -->
     <script id="main-logic-loader">
         (function () {
             var isModern = 'noModule' in document.createElement('script');
