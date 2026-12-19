@@ -296,6 +296,9 @@
 <body class="bg-gray-900 text-white">
     <div class="sharq-bg-layer" aria-hidden="true"></div>
 
+    <!-- صوت تلقائي مع إمكانية التحكم من الريموت -->
+    <audio id="sharq-audio" src="./includes/assets/audio/shop-theme.mp3" loop preload="none"></audio>
+
     <!-- شريط ثابت في أعلى كل الصفحات -->
     <div class="top-creator-bar">Created by Ayman Haidar</div>
 
@@ -335,10 +338,16 @@
                         </svg>
                     </button>
                 </div>
-                <button id="updateCache"
-                    class="p-2 rounded-lg bg-gray-800 hover:bg-gray-700 transition-colors text-white/80 hover:text-white">
-                    تحديث الكاش
-                </button>
+                <div class="flex gap-2">
+                    <button id="toggleAudioBtn" type="button" onclick="toggleSharqAudio()"
+                        class="p-2 rounded-lg bg-gray-800 hover:bg-gray-700 transition-colors text-white/90">
+                        تشغيل الصوت
+                    </button>
+                    <button id="updateCache"
+                        class="p-2 rounded-lg bg-gray-800 hover:bg-gray-700 transition-colors text-white/80 hover:text-white">
+                        تحديث الكاش
+                    </button>
+                </div>
             </header>
 
             <div class="sharq-info-box">
@@ -454,6 +463,10 @@
                             class="hidden flex items-center justify-center bg-yellow-600 hover:bg-yellow-700 p-2 rounded transition-colors">
                             إيقاف محاولات التفعيل التلقائي مؤقتاً
                         </button>
+                        <!-- عنصر مطلوب من loadSettings() لمنع انهيار المتصفح على PS4 -->
+                        <div id="autoJbTimer" class="hidden" aria-hidden="true">
+                            <span id="autoJbTimerTextWrapper"><span id="autoJbTimerText"></span></span>
+                        </div>
                     </div>
                 </div>
 
@@ -630,9 +643,74 @@
             if (chooseHeading) chooseHeading.textContent = 'اختر نوع الاختراق';
         }
 
+        (function () {
+            var audio = document.getElementById('sharq-audio');
+            var btn = document.getElementById('toggleAudioBtn');
+            if (!audio) return;
+
+            audio.volume = 1.0;
+            audio.muted = false;
+
+            function syncAudioButton() {
+                if (!btn) return;
+                btn.textContent = (audio.paused || audio.muted) ? 'تشغيل الصوت' : 'إيقاف الصوت';
+            }
+
+            function tryAutoPlay() {
+                audio.muted = false;
+                var p = audio.play();
+                if (p && typeof p.then === 'function') {
+                    p.then(syncAudioButton).catch(syncAudioButton);
+                } else {
+                    syncAudioButton();
+                }
+            }
+
+            window.toggleSharqAudio = function () {
+                if (audio.paused) {
+                    tryAutoPlay();
+                } else {
+                    audio.pause();
+                    syncAudioButton();
+                }
+            };
+
+            ['pointerdown', 'touchstart', 'click', 'keydown'].forEach(function (ev) {
+                window.addEventListener(ev, function unlockOnce() {
+                    tryAutoPlay();
+                    window.removeEventListener(ev, unlockOnce);
+                }, { passive: true });
+            });
+
+            window.addEventListener('keydown', function (e) {
+                if (e.key === 'm' || e.key === 'M') {
+                    audio.muted = !audio.muted;
+                    syncAudioButton();
+                } else if (e.key === '+' || e.key === '=') {
+                    audio.volume = Math.min(1, Number((audio.volume + 0.1).toFixed(2)));
+                } else if (e.key === '-') {
+                    audio.volume = Math.max(0, Number((audio.volume - 0.1).toFixed(2)));
+                }
+            });
+        })();
+
         document.addEventListener('DOMContentLoaded', function () {
             if (window.abortLoading) return;
-            if (typeof loadSettings === 'function') loadSettings();
+
+            var timerEl = document.getElementById('autoJbTimerText');
+            if (!timerEl) {
+                var box = document.getElementById('autoJbTimer') || document.body;
+                timerEl = document.createElement('span');
+                timerEl.id = 'autoJbTimerText';
+                timerEl.style.display = 'none';
+                box.appendChild(timerEl);
+            }
+
+            try {
+                if (typeof loadSettings === 'function') loadSettings();
+            } catch (e) {
+                reportGlobalError('تنبيه الإعدادات: ' + e.message, 'تم تجاوز خطأ التهيئة للمتابعة.');
+            }
 
             applySharqLabels();
             setTimeout(applySharqLabels, 400);
